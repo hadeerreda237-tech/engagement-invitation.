@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Celebration | Hadeer Reda</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f9f7f2;
+  --gold: #b99a65;
+  --lightgold: #e5d6b8;
+  --dark: #51483d;
+  --white: #fffefa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 20px;
+  overflow: hidden;
+}
+
+.gold-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .2s; }
+.delay-2 { transition-delay: .4s; }
+.delay-3 { transition-delay: .6s; }
+.delay-4 { transition-delay: .8s; }
+
+/* WELCOME */
+
+#welcome {
+  background:
+    radial-gradient(ellipse at center, #fffefa 0%, #f9f7f2 65%, #eee7db 100%);
+  text-align: center;
+}
+
+#welcome::before,
+#welcome::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(185,154,101,.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#welcome::before {
+  top: -145px;
+  left: -130px;
+}
+
+#welcome::after {
+  bottom: -145px;
+  right: -130px;
+}
+
+.welcome-content {
+  max-width: 650px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.signature-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 6vw, 42px);
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 48px;
+}
+
+.welcome-small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a99470;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 11vw, 78px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--dark);
+}
+
+.welcome-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.6;
+  max-width: 460px;
+  margin: 25px auto;
+  color: #817667;
+}
+
+.scroll-hint {
+  margin-top: 65px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  animation: gentle 2s infinite;
+}
+
+.scroll-hint span {
+  display: block;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+@keyframes gentle {
+  0%,100% { transform: translateY(0); opacity: .65; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* LETTER */
+
+#letter {
+  background: #f1ece3;
+}
+
+.letter-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--white);
+  padding: clamp(35px, 8vw, 75px);
+  text-align: center;
+  position: relative;
+  box-shadow: 0 18px 55px rgba(92,75,48,.08);
+  border: 1px solid rgba(185,154,101,.25);
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(185,154,101,.22);
+  pointer-events: none;
+}
+
+.letter-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.letter-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(39px, 8vw, 57px);
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.letter-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 4vw, 23px);
+  line-height: 1.8;
+  color: #756b5e;
+}
+
+.letter-text p {
+  margin-bottom: 15px;
+}
+
+.letter-signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--gold);
+  margin-top: 35px;
+  letter-spacing: 2px;
+}
+
+/* INVITATION */
+
+#invitation {
+  background:
+    radial-gradient(ellipse at center, #fffefa 0%, #f7f3eb 70%, #eee5d7 100%);
+  padding: 55px 16px;
+}
+
+.invite-card {
+  width: 100%;
+  max-width: 650px;
+  min-height: 790px;
+  background: #fffefa;
+  border: 1px solid var(--gold);
+  padding: 22px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(75,60,37,.12);
+}
+
+.invite-inner {
+  border: 1px solid var(--lightgold);
+  min-height: 744px;
+  padding: 48px 20px 115px;
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: .8;
+}
+
+.top-left {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.top-right {
+  top: 10px;
+  right: 10px;
+  border-width: 1px 1px 0 0;
+}
+
+.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 1px 1px;
+}
+
+.bottom-right {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+.invite-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #9d8966;
+}
+
+.invite-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 9vw, 62px);
+  font-weight: 500;
+  margin: 17px 0 10px;
+}
+
+.rings {
+  width: 85px;
+  height: 53px;
+  margin: 12px auto 18px;
+}
+
+.invite-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #857967;
+  margin-bottom: 16px;
+}
+
+.couple-names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 8vw, 48px);
+  color: var(--gold);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: #a99a7e;
+  margin: 2px 0;
+}
+
+.invite-message {
+  max-width: 390px;
+  margin: 17px auto 23px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #857967;
+}
+
+.date {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark);
+  font-size: clamp(19px, 5vw, 25px);
+  letter-spacing: 2px;
+  margin: 13px 0;
+}
+
+.time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  color: #8c795a;
+}
+
+.save-date {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-top: 25px;
+}
+
+.initials {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.invite-footer {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #a18e6b;
+  margin-top: 18px;
+}
+
+/* SMALL COUPLE ILLUSTRATION */
+
+.couple-art {
+  position: absolute;
+  width: 76px;
+  height: 92px;
+  left: 25px;
+  bottom: 20px;
+  opacity: .9;
+}
+
+@media (max-width: 480px) {
+  .invite-card {
+    min-height: 750px;
+    padding: 12px;
+  }
+
+  .invite-inner {
+    min-height: 724px;
+    padding: 42px 12px 110px;
+  }
+
+  .couple-art {
+    left: 15px;
+    bottom: 17px;
+    width: 66px;
+  }
+
+  .letter-card {
+    padding: 45px 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION ONE -->
+
+<section id="welcome">
+  <div class="welcome-content">
+
+    <div class="signature-name reveal">
+      HADEER REDA
+    </div>
+
+    <div class="welcome-small reveal delay-1">
+      A SPECIAL MOMENT • MADE WITH LOVE
+    </div>
+
+    <h1 class="welcome-title reveal delay-2">
+      A Little<br>Surprise For You
+    </h1>
+
+    <div class="gold-line reveal delay-2"></div>
+
+    <p class="welcome-description reveal delay-3">
+      To my beautiful friend, someone very special
+      is starting a beautiful new chapter...
+    </p>
+
+    <div class="scroll-hint reveal delay-4">
+      SCROLL TO DISCOVER
+      <span>↓</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SECTION TWO -->
+
+<section id="letter">
+  <div class="letter-card">
+
+    <div class="letter-label reveal">
+      A LITTLE MESSAGE FROM MY HEART
+    </div>
+
+    <h2 class="letter-heading reveal delay-1">
+      To My Favorite Girl
+    </h2>
+
+    <div class="gold-line reveal delay-1"></div>
+
+    <div class="letter-text reveal delay-2">
+
+      <p>
+        I honestly can't believe you're getting engaged!
+      </p>
+
+      <p>
+        I'm so happy for you, and I wish you a lifetime
+        full of love, laughter and beautiful memories.
+      </p>
+
+      <p>
+        You deserve every little bit of happiness
+        coming your way.
+      </p>
+
+      <p>
+        And please remember... I'm still your favorite
+        person, even after the engagement! 😂🤍
+      </p>
+
+      <p>
+        Here's to your beautiful new beginning!
+      </p>
+
+    </div>
+
+    <div class="letter-signature reveal delay-3">
+      HADEER REDA ♡
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SECTION THREE -->
+
+<section id="invitation">
+
+  <div class="invite-card reveal">
+
+    <div class="invite-inner">
+
+      <div class="corner top-left"></div>
+      <div class="corner top-right"></div>
+      <div class="corner bottom-left"></div>
+      <div class="corner bottom-right"></div>
+
+      <div class="invite-label reveal">
+        YOU ARE CORDIALLY INVITED TO
+      </div>
+
+      <h2 class="invite-title reveal delay-1">
+        The Engagement
+      </h2>
+
+      <svg class="rings reveal delay-1"
+           viewBox="0 0 120 70"
+           fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <circle cx="46" cy="38" r="22"
+          stroke="#b99a65" stroke-width="2"/>
+
+        <circle cx="74" cy="38" r="22"
+          stroke="#d8c49d" stroke-width="2"/>
+
+        <path d="M58 8 L62 15 L69 17 L62 20 L58 27 L55 20 L48 17 L55 15 Z"
+          fill="#b99a65"/>
+
+      </svg>
+
+      <p class="invite-intro reveal delay-2">
+        A beautiful beginning for
+      </p>
+
+      <div class="couple-names reveal delay-2">
+        ISLAM
+        <div class="ampersand">&</div>
+        ZAINAB
+      </div>
+
+      <p class="invite-message reveal delay-3">
+        Together with their families invite you
+        to celebrate their engagement.
+      </p>
+
+      <div class="gold-line reveal delay-3"></div>
+
+      <div class="date reveal delay-3">
+        30 DECEMBER 2026
+      </div>
+
+      <div class="time reveal delay-3">
+        7:00 PM
+      </div>
+
+      <div class="save-date reveal delay-4">
+        SAVE THE DATE
+      </div>
+
+      <div class="initials reveal delay-4">
+        I & Z
+      </div>
+
+      <div class="invite-footer reveal delay-4">
+        WE CAN'T WAIT TO SEE YOU
+      </div>
+
+
+      <!-- SMALL BRIDE AND GROOM DRAWING -->
+
+      <svg class="couple-art"
+           viewBox="0 0 100 120"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Groom -->
+        <circle cx="65" cy="24" r="10" fill="#d9b99a"/>
+        <path d="M55 22 Q55 9 66 12 Q76 13 75 24"
+              fill="#51483d"/>
+
+        <path d="M51 39 Q65 32 78 40 L84 88
+                 L48 88 Z"
+              fill="#b99a65"/>
+
+        <path d="M62 38 L66 51 L70 38"
+              fill="#fffefa"/>
+
+        <path d="M63 50 L66 55 L69 50"
+              fill="#51483d"/>
+
+        <!-- Bride -->
+        <circle cx="28" cy="25" r="10" fill="#e4c5a7"/>
+        <path d="M18 24 Q17 10 29 11 Q39 12 38 25"
+              fill="#51483d"/>
+
+        <path d="M18 35 Q28 31 38 36
+                 L48 91 L8 91 Z"
+              fill="#e8dfd0"/>
+
+        <path d="M18 36 Q4 40 8 72 L13 84
+                 L18 40"
+              fill="#fffefa" opacity=".8"/>
+
+        <path d="M23 36 L28 46 L33 36"
+              stroke="#c5a66f" stroke-width="1.5"
+              fill="none"/>
+
+        <!-- Hands -->
+        <path d="M42 54 Q49 60 54 54"
+              stroke="#d9b99a" stroke-width="3"
+              fill="none" stroke-linecap="round"/>
+
+        <!-- Ground -->
+        <path d="M5 93 Q48 88 91 93"
+              stroke="#b99a65" stroke-width="1"
+              opacity=".6"/>
+
+      </svg>
+
+    </div>
+  </div>
+
+</section>
+
+
+<script>
+const revealElements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+revealElements.forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+http://localhost:7700/zozo.html
